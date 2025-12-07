@@ -1,10 +1,8 @@
-// src/storage/notesStorage.js
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const NOTES_KEY = 'NOTES';
 const SEARCH_HISTORY_KEY = 'SEARCH_HISTORY';
 
-// KATEGORITË E REJA
 export const defaultCategories = () => [
   { id: 'work', name: 'Work', color: 'work' },
   { id: 'studies', name: 'Studies', color: 'studies' },
@@ -125,13 +123,11 @@ export const permanentlyDeleteFromTrash = async (id) => {
     await saveAllNotes(filtered);
 };
 
-// RREGULLIMI: E quajmë 'cleanupTrash' që ta gjejë App.js
 export const cleanupTrash = async () => {
   const notes = await getAllNotes();
   const now = new Date();
   const updatedNotes = notes.filter(n => {
     if (!n.trashed) return true;
-    // Përdorim trashedAt ose trashedDate për siguri
     const dateStr = n.trashedAt || n.trashedDate;
     if (!dateStr) return true; 
     
@@ -142,5 +138,4 @@ export const cleanupTrash = async () => {
   await saveAllNotes(updatedNotes);
 };
 
-// Përputhshmëri: E eksportojmë edhe si 'purgeOldTrash' nëse ndonjë skedar tjetër e kërkon kështu
 export const purgeOldTrash = cleanupTrash;

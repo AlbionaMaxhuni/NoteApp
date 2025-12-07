@@ -1,4 +1,3 @@
-// src/screens/HomeScreen.js
 import React, { useState, useCallback, useEffect } from 'react';
 import { View, Text, TextInput, FlatList, TouchableOpacity, StyleSheet, StatusBar, Alert, Platform, ScrollView, LayoutAnimation, UIManager, Animated } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
@@ -158,7 +157,6 @@ const HomeScreen = ({ navigation }) => {
         ]);
     }
 
-    // --- STILI I RI PER BUTONIN SWIPE (i ndarë dhe i rrumbullakosur) ---
     const renderRightActions = (progress, dragX, note) => {
         const scale = dragX.interpolate({
             inputRange: [-80, 0],
@@ -329,14 +327,13 @@ const styles = StyleSheet.create({
         shadowColor: "#000", shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.3, shadowRadius: 12, elevation: 8 
     },
 
-    // --- STILI I RI PËR BUTONIN I SHKËPUTUR ---
     deleteAction: {
         justifyContent: 'center',
         alignItems: 'center',
-        width: 70, // Pak më i vogël
+        width: 70,
         height: '100%',
-        borderRadius: 16, // Rrumbullakosje e plotë në të gjitha anët
-        marginLeft: 10, // Hapësirë nga karta (Shkëputja)
+        borderRadius: 16, 
+        marginLeft: 10, 
     }
 });
 

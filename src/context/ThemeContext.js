@@ -1,7 +1,6 @@
-// src/context/ThemeContext.js
 import React, { createContext, useState, useEffect, useContext } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { colors } from '../theme/colors'; // <--- E RËNDËSISHME: Duhet të importojmë ngjyrat këtu
+import { colors } from '../theme/colors'; 
 
 export const ThemeContext = createContext();
 
@@ -20,7 +19,6 @@ export const ThemeProvider = ({ children }) => {
     loadTheme();
   }, []);
 
-  // E ndryshova emrin nga 'toggleTheme' në 'toggle' që të përputhet me HomeScreen
   const toggle = async () => {
     setIsDark(prev => {
       const newState = !prev;
@@ -29,11 +27,9 @@ export const ThemeProvider = ({ children }) => {
     });
   };
 
-  // Këtu krijojmë objektin e plotë 'theme' që përmban ngjyrat
   const theme = isDark ? colors.dark : colors.light;
 
   return (
-    // Tani po e pasojmë 'theme' te të gjithë komponentët
     <ThemeContext.Provider value={{ theme, isDark, toggle }}>
       {children}
     </ThemeContext.Provider>

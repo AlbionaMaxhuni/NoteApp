@@ -1,4 +1,3 @@
-// src/screens/TrashScreen.js
 import React, { useState, useCallback } from 'react';
 import { View, Text, FlatList, TouchableOpacity, StyleSheet, Alert, StatusBar, Platform } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
@@ -15,7 +14,7 @@ export default function TrashScreen({ navigation }) {
 
     const loadTrash = useCallback(async () => {
         try {
-            await cleanupTrash(); // Fshin ato që u ka kaluar afati
+            await cleanupTrash();
             const items = await getTrash();
             setTrash(items);
         } catch (e) {
@@ -49,14 +48,11 @@ export default function TrashScreen({ navigation }) {
     };
 
     const renderItem = ({ item }) => {
-        // --- FIX PËR ERRORIN E DATËS ---
         let trashedDate;
         try {
-            // Provo të marrësh datën, nëse nuk ekziston merr datën e sotme
             const rawDate = item.trashedAt || item.updatedAt || new Date().toISOString();
             trashedDate = new Date(rawDate);
-            
-            // Nëse data është invalid (psh "NaN"), përdor datën e sotme
+
             if (isNaN(trashedDate.getTime())) {
                 trashedDate = new Date();
             }
@@ -64,9 +60,7 @@ export default function TrashScreen({ navigation }) {
             trashedDate = new Date();
         }
 
-        // Llogarit datën e fshirjes automatike
         const autoDeleteDate = addDays(trashedDate, 30);
-        // -------------------------------
 
         return (
             <View style={[styles.card, { backgroundColor: theme.card }]}>

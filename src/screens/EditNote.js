@@ -1,4 +1,3 @@
-// src/screens/EditNote.js
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, Alert, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -21,16 +20,13 @@ export default function EditNote({ route, navigation }) {
     const [selectedCategory, setSelectedCategory] = useState(note.category || categories[0]);
     const [isPinned, setIsPinned] = useState(note.pinned);
 
-    // Checklist
     const [isChecklist, setIsChecklist] = useState(note.isChecklist || false);
     const [checklistItems, setChecklistItems] = useState(note.checklist || []);
 
-    // NEW FEATURES
     const [imageUri, setImageUri] = useState(note.imageUri || null);
     const [reminderDate, setReminderDate] = useState(note.reminderDate ? new Date(note.reminderDate) : null);
     const [showDatePicker, setShowDatePicker] = useState(false);
 
-    // 1. Pick Image
     const pickImage = async () => {
         const result = await ImagePicker.launchImageLibraryAsync({
             mediaTypes: ImagePicker.MediaTypeOptions.Images,
@@ -40,7 +36,6 @@ export default function EditNote({ route, navigation }) {
         if (!result.canceled) setImageUri(result.assets[0].uri);
     };
 
-    // 2. Reminder Logic
     const handleDateConfirm = (event, selectedDate) => {
         setShowDatePicker(false);
         if (selectedDate && selectedDate > new Date()) {
@@ -60,7 +55,6 @@ export default function EditNote({ route, navigation }) {
         if (id) await Notifications.cancelScheduledNotificationAsync(id);
     };
 
-    // Checklist Logic
     const toggleChecklistMode = () => {
         if (isChecklist) {
             const text = checklistItems.map(i => (i.done ? '[x] ' : '[ ] ') + i.text).join('\n');
@@ -86,15 +80,13 @@ export default function EditNote({ route, navigation }) {
     const handleUpdate = async () => {
         const finalChecklist = isChecklist ? checklistItems.filter(i => i.text.trim().length > 0) : [];
         
-        // Menaxhimi i notifikimeve
-        let notifId = note.notificationId;
         
-        // Nëse data ka ndryshuar, fshi të vjetrin dhe krijo të riun
+        let notifId = note.notificationId;
+
         if (reminderDate && reminderDate.toISOString() !== note.reminderDate) {
             if (notifId) await cancelNotification(notifId);
             notifId = await scheduleNotification(title, "Mos harro shënimin tënd!", reminderDate);
         } 
-        // Nëse useri e ka fshirë datën (reminderDate eshte null), fshi njoftimin
         else if (!reminderDate && notifId) {
             await cancelNotification(notifId);
             notifId = null;
@@ -160,7 +152,6 @@ export default function EditNote({ route, navigation }) {
             </View>
 
             <ScrollView style={styles.content}>
-                 {/* --- IMAGE PREVIEW --- */}
                  {imageUri && (
                     <View style={styles.imageContainer}>
                         <Image source={{ uri: imageUri }} style={styles.previewImage} />
@@ -170,7 +161,6 @@ export default function EditNote({ route, navigation }) {
                     </View>
                 )}
 
-                 {/* --- REMINDER PREVIEW --- */}
                  {reminderDate && (
                     <View style={[styles.reminderBadge, { backgroundColor: theme.inputBg }]}>
                         <Ionicons name="alarm" size={16} color={theme.primary} />
@@ -247,7 +237,6 @@ export default function EditNote({ route, navigation }) {
                 )}
             </ScrollView>
 
-             {/* Date Picker Modal */}
              {showDatePicker && (
                 <DateTimePicker
                     value={reminderDate || new Date()}
@@ -277,7 +266,6 @@ const styles = StyleSheet.create({
     checkInput: { flex: 1, fontSize: 18, marginLeft: 10, paddingVertical: 5 },
     addItemBtn: { flexDirection: 'row', alignItems: 'center', marginTop: 10, opacity: 0.8 },
     addItemText: { fontSize: 16, marginLeft: 8, fontWeight: '600' },
-    // New
     imageContainer: { width: '100%', height: 200, borderRadius: 16, marginBottom: 15, overflow: 'hidden', marginTop: 10 },
     previewImage: { width: '100%', height: '100%' },
     removeImageBtn: { position: 'absolute', top: 10, right: 10, backgroundColor: 'rgba(0,0,0,0.5)', borderRadius: 20 },

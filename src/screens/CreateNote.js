@@ -1,4 +1,3 @@
-// src/screens/CreateNote.js
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, Platform, Image, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -19,17 +18,13 @@ export default function CreateNote({ navigation }) {
     const [content, setContent] = useState('');
     const [selectedCategory, setSelectedCategory] = useState(categories[0]);
     const [isPinned, setIsPinned] = useState(false);
-    
-    // Checklist
+ 
     const [isChecklist, setIsChecklist] = useState(false);
     const [checklistItems, setChecklistItems] = useState([]);
-
-    // --- LOGJIKA E RE (FOTO & ALARM) ---
     const [imageUri, setImageUri] = useState(null);
     const [reminderDate, setReminderDate] = useState(null);
     const [showDatePicker, setShowDatePicker] = useState(false);
 
-    // 1. Zgjidh Foto
     const pickImage = async () => {
         const result = await ImagePicker.launchImageLibraryAsync({
             mediaTypes: ImagePicker.MediaTypeOptions.Images,
@@ -42,7 +37,6 @@ export default function CreateNote({ navigation }) {
         }
     };
 
-    // 2. Menaxhimi i Alarmit
     const handleDateConfirm = (event, selectedDate) => {
         setShowDatePicker(false);
         if (selectedDate && selectedDate > new Date()) {
@@ -59,7 +53,6 @@ export default function CreateNote({ navigation }) {
         return id;
     };
 
-    // Checklist functions
     const toggleChecklistMode = () => {
         if (isChecklist) {
             const text = checklistItems.map(i => (i.done ? '[x] ' : '[ ] ') + i.text).join('\n');
@@ -89,8 +82,6 @@ export default function CreateNote({ navigation }) {
         }
 
         const finalChecklist = isChecklist ? checklistItems.filter(i => i.text.trim().length > 0) : [];
-        
-        // Planifiko njoftimin nëse ka datë
         let notifId = null;
         if (reminderDate) {
             notifId = await scheduleNotification(title, "Mos harro shënimin tënd!", reminderDate);
@@ -103,9 +94,9 @@ export default function CreateNote({ navigation }) {
             isChecklist: isChecklist,
             category: selectedCategory,
             pinned: isPinned,
-            imageUri: imageUri, // Ruajmë foton
-            reminderDate: reminderDate ? reminderDate.toISOString() : null, // Ruajmë datën
-            notificationId: notifId, // Ruajmë ID e njoftimit për ta fshirë më vonë
+            imageUri: imageUri, 
+            reminderDate: reminderDate ? reminderDate.toISOString() : null,
+            notificationId: notifId,
             createdAt: new Date().toISOString(),
             updatedAt: new Date().toISOString(),
         });
@@ -115,7 +106,6 @@ export default function CreateNote({ navigation }) {
 
     return (
         <View style={[styles.container, { backgroundColor: theme.background, paddingTop: insets.top }]}>
-            {/* Top Bar */}
             <View style={styles.header}>
                 <TouchableOpacity onPress={() => navigation.goBack()} style={styles.iconBtn}>
                     <Ionicons name="close" size={28} color={theme.text} />
@@ -140,7 +130,6 @@ export default function CreateNote({ navigation }) {
             </View>
 
             <ScrollView style={styles.content}>
-                {/* --- IMAGE PREVIEW --- */}
                 {imageUri && (
                     <View style={styles.imageContainer}>
                         <Image source={{ uri: imageUri }} style={styles.previewImage} />
@@ -150,7 +139,6 @@ export default function CreateNote({ navigation }) {
                     </View>
                 )}
 
-                {/* --- REMINDER PREVIEW --- */}
                 {reminderDate && (
                     <View style={[styles.reminderBadge, { backgroundColor: theme.inputBg }]}>
                         <Ionicons name="alarm" size={16} color={theme.primary} />
@@ -228,7 +216,6 @@ export default function CreateNote({ navigation }) {
                 )}
             </ScrollView>
 
-            {/* Date Picker Modal */}
             {showDatePicker && (
                 <DateTimePicker
                     value={new Date()}
@@ -255,12 +242,10 @@ const styles = StyleSheet.create({
     label: { marginRight: 10, fontSize: 14 },
     chip: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12, marginRight: 8 },
     contentInput: { fontSize: 18, lineHeight: 28, minHeight: 200, paddingBottom: 50 },
-    // Checklist
     checkRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
     checkInput: { flex: 1, fontSize: 18, marginLeft: 10, paddingVertical: 5 },
     addItemBtn: { flexDirection: 'row', alignItems: 'center', marginTop: 10, opacity: 0.8 },
     addItemText: { fontSize: 16, marginLeft: 8, fontWeight: '600' },
-    // New Image & Reminder Styles
     imageContainer: { width: '100%', height: 200, borderRadius: 16, marginBottom: 15, overflow: 'hidden' },
     previewImage: { width: '100%', height: '100%' },
     removeImageBtn: { position: 'absolute', top: 10, right: 10, backgroundColor: 'rgba(0,0,0,0.5)', borderRadius: 20 },

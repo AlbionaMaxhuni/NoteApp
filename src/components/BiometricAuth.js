@@ -1,4 +1,3 @@
-// src/components/BiometricAuth.js
 import React, { useState, useEffect } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Alert, ActivityIndicator } from 'react-native';
 import * as LocalAuthentication from 'expo-local-authentication';
@@ -18,8 +17,7 @@ export default function BiometricAuth({ children }) {
     const checkHardware = async () => {
         const compatible = await LocalAuthentication.hasHardwareAsync();
         const enrolled = await LocalAuthentication.isEnrolledAsync();
-        
-        // Nëse telefoni nuk ka FaceID/Fingerprint, e hapim direkt aplikacionin
+
         if (!compatible || !enrolled) {
             setIsUnlocked(true);
             setIsLoading(false);
@@ -50,12 +48,10 @@ export default function BiometricAuth({ children }) {
         }
     };
 
-    // Nëse është hapur, shfaq aplikacionin (fëmijët)
     if (isUnlocked) {
         return children;
     }
 
-    // Ekrani i Kyçur (Dizajn Premium)
     return (
         <View style={[styles.container, { backgroundColor: theme.background }]}>
             <View style={styles.content}>

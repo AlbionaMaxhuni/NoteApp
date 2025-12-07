@@ -1,4 +1,3 @@
-// src/components/NoteCard.js
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -39,7 +38,7 @@ const NoteCard = ({ note, onEdit, onLongPress, isGrid }) => {
       onLongPress={() => onLongPress && onLongPress(note)}
       activeOpacity={0.7}
       style={[
-        styles.cardShadow, // Karta e jashtme mban vetëm hijen
+        styles.cardShadow, 
         { 
           flex: isGrid ? 1 : 0, 
           margin: isGrid ? 6 : 0,
@@ -48,9 +47,7 @@ const NoteCard = ({ note, onEdit, onLongPress, isGrid }) => {
         }
       ]}
     >
-      {/* CONTAINER I BRENDSHËM (MASKING)
-          Ky siguron që asgjë nuk del jashtë kornizës së rrumbullakët 
-      */}
+ 
       <View style={[
           styles.innerContainer, 
           { 
@@ -60,7 +57,6 @@ const NoteCard = ({ note, onEdit, onLongPress, isGrid }) => {
           }
       ]}>
 
-          {/* FOTOJA */}
           {note.imageUri && (
               <Image 
                 source={{ uri: note.imageUri }} 
@@ -74,7 +70,6 @@ const NoteCard = ({ note, onEdit, onLongPress, isGrid }) => {
 
           <View style={{ flexDirection: isGrid ? 'column' : 'row', flex: 1 }}>
               
-              {/* VIJA E KATEGORISË (Tani pritet automatikisht nga overflow: hidden) */}
               {!isGrid && !note.imageUri && (
                   <View style={[
                       styles.categoryIndicator, 
@@ -136,21 +131,20 @@ const NoteCard = ({ note, onEdit, onLongPress, isGrid }) => {
 };
 
 const styles = StyleSheet.create({
-  // Stili i jashtëm vetëm për hije
   cardShadow: {
     borderRadius: 16,
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.08,
     shadowRadius: 8,
-    elevation: 4, // Android shadow
-    backgroundColor: 'transparent', // E rëndësishme për hijen
+    elevation: 4, 
+    backgroundColor: 'transparent', 
   },
-  // Stili i brendshëm që pret qoshet
+
   innerContainer: {
     flex: 1,
     borderRadius: 16,
-    overflow: 'hidden', // <--- SEKRETI: Pret çdo gjë që del jashtë
+    overflow: 'hidden',
   },
   categoryIndicator: { width: 6, height: '100%' }, 
   contentContainer: { flex: 1, padding: 14, paddingLeft: 12 },

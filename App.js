@@ -1,12 +1,11 @@
-// App.js
-import 'react-native-gesture-handler'; // <--- E RËNDËSISHME: Kjo duhet të jetë rreshti i parë
+import 'react-native-gesture-handler';
 import React, { useEffect } from 'react';
 import { StatusBar, Platform } from 'react-native';
 import { NavigationContainer, DefaultTheme, DarkTheme } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import * as Notifications from 'expo-notifications';
-import { GestureHandlerRootView } from 'react-native-gesture-handler'; // <--- Importi i domosdoshëm
+import { GestureHandlerRootView } from 'react-native-gesture-handler'; 
 
 import HomeScreen from './src/screens/HomeScreen';
 import CreateNote from './src/screens/CreateNote';
@@ -18,7 +17,6 @@ import { ThemeProvider, useTheme } from './src/context/ThemeContext';
 import { cleanupTrash } from './src/storage/notesStorage';
 import { colors } from './src/theme/colors';
 
-// Konfigurimi i Njoftimeve
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
     shouldShowAlert: true,
@@ -71,7 +69,6 @@ export default function App() {
     }, []);
 
     return (
-        // <--- KJO ËSHTË ZGJIDHJA: I gjithë aplikacioni duhet të jetë brenda kësaj
         <GestureHandlerRootView style={{ flex: 1 }}>
             <SafeAreaProvider>
                 <ThemeProvider>
